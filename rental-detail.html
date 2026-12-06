@@ -76,7 +76,7 @@ function showError(message){$('status').textContent=message;$('status').classLis
 function setPhoto(url,index,photos){$('mainPhoto').src=url;$('mainPhoto').alt='Rental property photo '+(index+1);document.querySelectorAll('.thumb').forEach((el,i)=>el.classList.toggle('active',i===index))}
 async function load(){
  const parts=location.pathname.split('/').filter(Boolean);
- const id=parts[1];
+ const id=new URLSearchParams(location.search).get('id') || (parts[0]==='rentals'?parts[1]:null);
  if(!id){showError('This property link is incomplete. Browse available rentals instead.');return}
  if(!client){showError('The property database could not be reached. Please reload this page.');return}
  const {data:row,error}=await client.from('house_rentals').select('id,house_type,neighbourhood,monthly_rent,advertiser_type,contact_name,phone,image_urls,description,landmarks,status,created_at').eq('id',id).eq('status','active').maybeSingle();
