@@ -66,7 +66,7 @@ body{margin:0;background:#f8fafc;color:#0f172a}
 <footer class="border-t border-slate-200 bg-white mt-10"><div class="max-w-5xl mx-auto px-4 py-5 flex flex-wrap justify-between gap-3 text-xs text-slate-500"><span>© 2026 Layisi Uganda · Property & Rentals</span><a href="/brokerage/" class="font-bold text-emerald-700">Browse more rentals</a></div></footer>
 <script>
 const SUPABASE_URL='https://lulijpkeslesdeyemada.supabase.co';
-const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXAiLCJyZWYiOiJsdWxpanBrZXNsZXNkZXllbWFkYSIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzg1MzIzNTAzLCJleHAiOjIxMDA4OTk1MDN9.ptWL1GF5DrshvF6VhwIs3HjRiA_qWgVlux3uk61Hi_A';
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1bGlqcGtlc2xlc2RleWVtYWRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzMjM1MDMsImV4cCI6MjEwMDg5OTUwM30.ptWL1GF5DrshvF6VhwIs3HjRiA_qWgVlux3uk61Hi_A';
 const client=window.supabase?.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -93,7 +93,7 @@ async function load(){
  $('contact').textContent=row.contact_name||'Property advertiser';$('advertiserType').textContent=row.advertiser_type||'Advertiser';
  const phone=phoneOf(row.phone),digits=phone.replace(/\D/g,''),msg=encodeURIComponent('Hello '+(row.contact_name||'')+', I found your '+(row.house_type||'rental')+' in '+(row.neighbourhood||'')+' on Layisi. Is it still available?');
  $('call').href='tel:'+phone;$('whatsapp').href='https://wa.me/'+digits+'?text='+msg;
- const photos=photosOf(row);if(photos.length){$('mainPhoto').src=photos[0];$('thumbs').innerHTML=photos.map((p,i)=>'<button type="button" aria-label="Show photo '+(i+1)+'" class="thumb '+(i===0?'active':'')+'" data-index="'+i+'"><img src="'+esc(p)+'" alt="" class="w-full h-full object-cover rounded-md"></button>').join('');$('thumbs').querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>setPhoto(photos[i],i,photos)))}else{$('mainPhoto').classList.add('hidden');$('thumbs').innerHTML='<p class="text-sm text-slate-500 py-3">No photos were provided for this property.</p>'}
+ const photos=photosOf(row);if(photos.length){document.querySelector('meta[property="og:image"]').content=photos[0];$('mainPhoto').src=photos[0];$('thumbs').innerHTML=photos.map((p,i)=>'<button type="button" aria-label="Show photo '+(i+1)+'" class="thumb '+(i===0?'active':'')+'" data-index="'+i+'"><img src="'+esc(p)+'" alt="" class="w-full h-full object-cover rounded-md"></button>').join('');$('thumbs').querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>setPhoto(photos[i],i,photos)))}else{$('mainPhoto').classList.add('hidden');$('thumbs').innerHTML='<p class="text-sm text-slate-500 py-3">No photos were provided for this property.</p>'}
  $('share').addEventListener('click',async()=>{const data={title:document.title,text:title+' on Layisi',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);$('share').textContent='Link copied'}}catch(e){if(e.name!=='AbortError')$('share').textContent='Unable to share';}});
  $('status').classList.add('hidden');$('property').classList.remove('hidden');
 }
