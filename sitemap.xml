@@ -52,6 +52,13 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
 </url>
 <url>
+<loc>https://layisi.shop/product/95/samsung-note-10/</loc>
+<lastmod>2026-12-10</lastmod>
+<changefreq>daily</changefreq>
+<priority>0.8</priority>
+<image:image><image:loc>https://lulijpkeslesdeyemada.supabase.co/storage/v1/object/public/item-photos/1796929234473_0_1001948458.jpg</image:loc></image:image>
+</url>
+<url>
 <loc>https://layisi.shop/product/94/women-s-blue-and-white-floral-mini-dress/</loc>
 <lastmod>2026-12-10</lastmod>
 <changefreq>daily</changefreq>
