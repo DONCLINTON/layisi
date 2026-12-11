@@ -123,6 +123,7 @@ async function fetchAll(table, select = '*', filters = {}) {
 
 const sitemap = new Map();
 const redirects = new Map();
+const legacyProductSlugs = new Map();
 
 function addRedirect(from, to, status = '301') {
   redirects.set(from, { to, status });
@@ -242,6 +243,9 @@ try {
     const title = item.title || 'Marketplace listing';
     const name = `${item.id}/${slug(title)}`;
     const url = `/product/${encodeURIComponent(item.id)}/${slug(title)}/`;
+    const legacySlug = slug(title);
+    if (!legacyProductSlugs.has(legacySlug)) legacyProductSlugs.set(legacySlug, []);
+    legacyProductSlugs.get(legacySlug).push(url);
     const canonical = SITE + url;
     const photos = listingImages(item);
     const description = String(item.description || `${title} available on Layisi Uganda.`).slice(0, 300);
@@ -289,6 +293,15 @@ try {
     await writePage('product', item.id, title, page);
     addUrl(url, '0.8', photos[0] || '');
     listingCount++;
+  }
+
+  for (const [legacySlug, destinations] of legacyProductSlugs) {
+    // A legacy /product/<slug> URL is safe to redirect only when that slug
+    // identifies exactly one current listing.
+    if (destinations.length === 1) {
+      addRedirect(`/product/${legacySlug}`, destinations[0]);
+      addRedirect(`/product/${legacySlug}/`, destinations[0]);
+    }
   }
 
   console.log(`Generated ${listingCount} marketplace pages.`);
