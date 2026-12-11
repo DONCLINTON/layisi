@@ -122,6 +122,11 @@ async function fetchAll(table, select = '*', filters = {}) {
 }
 
 const sitemap = new Map();
+const redirects = new Map();
+
+function addRedirect(from, to, status = '301') {
+  redirects.set(from, { to, status });
+}
 
 function addUrl(url, priority = '0.7', image = '') {
   sitemap.set(`${SITE}${url}`, {
@@ -129,6 +134,10 @@ function addUrl(url, priority = '0.7', image = '') {
     image,
     lastmod: new Date().toISOString().slice(0, 10)
   });
+
+  if (url !== '/' && url.endsWith('/')) {
+    addRedirect(url.slice(0, -1), url);
+  }
 }
 
 function layout(title, description, canonical, content, image = '') {
@@ -216,6 +225,7 @@ addUrl('/about.html', '0.5');
 addUrl('/contact.html', '0.5');
 addUrl('/privacy.html', '0.5');
 addUrl('/terms.html', '0.5');
+addUrl('/return-policy/', '0.5');
 
 let listingCount = 0;
 let jobCount = 0;
@@ -435,6 +445,24 @@ ${entries}
 </urlset>`;
 
 await fs.writeFile(path.join(ROOT, 'sitemap.xml'), sitemapXml, 'utf8');
+
+// Historical paths that have a confirmed replacement.
+addRedirect('/rentals/2/single-self-contained-mutungo/', '/rentals/2/single-self-contained-in-mutungo/');
+addRedirect('/rentals/3/double-room-kansanga-kitalanga/', '/rentals/3/double-room-in-kansanga-kitalanga/');
+addRedirect('/rentals/4/apartment-namugongo/', '/rentals/4/apartment-in-namugongo/');
+addRedirect('/listings', '/');
+addRedirect('/listings/', '/');
+addRedirect('/return-policy.html', '/return-policy/');
+addRedirect('/terms', '/terms.html');
+addRedirect('/terms/', '/terms.html');
+
+// Keep the dynamic rental-detail fallback last so real generated pages and
+// explicit historical redirects take precedence.
+const redirectLines = [...redirects.entries()].map(([from, rule]) =>
+  `${from} ${rule.to} ${rule.status}`
+);
+redirectLines.push('/rentals/* /rental-detail 200');
+await fs.writeFile(path.join(ROOT, '_redirects'), redirectLines.join('\\n') + '\\n', 'utf8');
 
 console.log('--------------------------------');
 console.log('LAYISI SEO GENERATION COMPLETE');
