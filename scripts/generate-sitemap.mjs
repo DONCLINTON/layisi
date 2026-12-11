@@ -462,7 +462,7 @@ const redirectLines = [...redirects.entries()].map(([from, rule]) =>
   `${from} ${rule.to} ${rule.status}`
 );
 redirectLines.push('/rentals/* /rental-detail 200');
-await fs.writeFile(path.join(ROOT, '_redirects'), redirectLines.join('\\n') + '\\n', 'utf8');
+await fs.writeFile(path.join(ROOT, '_redirects'), redirectLines.join('\n') + '\n', 'utf8');
 
 console.log('--------------------------------');
 console.log('LAYISI SEO GENERATION COMPLETE');
