@@ -160,6 +160,7 @@ function layout(title, description, canonical, content, image = '') {
 ${image ? `<meta property="og:image" content="${esc(image)}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 ${image ? `<meta name="twitter:image" content="${esc(image)}">` : ''}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9607775775477372" crossorigin="anonymous"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f8fafc;color:#0f172a;font-family:Arial,system-ui,sans-serif;line-height:1.6}
