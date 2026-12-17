@@ -59,6 +59,13 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
 </url>
 <url>
+<loc>https://layisi.shop/product/97/double-decker-bed/</loc>
+<lastmod>2026-12-17</lastmod>
+<changefreq>daily</changefreq>
+<priority>0.8</priority>
+<image:image><image:loc>https://lulijpkeslesdeyemada.supabase.co/storage/v1/object/public/item-photos/1797504879440_0_1001957815.jpg</image:loc></image:image>
+</url>
+<url>
 <loc>https://layisi.shop/product/96/portraits-a3/</loc>
 <lastmod>2026-12-17</lastmod>
 <changefreq>daily</changefreq>
