@@ -59,6 +59,13 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
 </url>
 <url>
+<loc>https://layisi.shop/product/98/iphone-17-pro-max-256gb-esim-white/</loc>
+<lastmod>2026-12-18</lastmod>
+<changefreq>daily</changefreq>
+<priority>0.8</priority>
+<image:image><image:loc>https://lulijpkeslesdeyemada.supabase.co/storage/v1/object/public/item-photos/1797621915047_0_1001960628.jpg</image:loc></image:image>
+</url>
+<url>
 <loc>https://layisi.shop/product/97/double-decker-bed/</loc>
 <lastmod>2026-12-18</lastmod>
 <changefreq>daily</changefreq>
