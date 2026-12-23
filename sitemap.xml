@@ -801,6 +801,13 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
 </url>
 <url>
+<loc>https://layisi.shop/rentals/6/apartment-in-soya-bunga/</loc>
+<lastmod>2026-12-23</lastmod>
+<changefreq>daily</changefreq>
+<priority>0.8</priority>
+<image:image><image:loc>https://lulijpkeslesdeyemada.supabase.co/storage/v1/object/public/rental-photos/1798023866912_0_1001967273.jpg</image:loc></image:image>
+</url>
+<url>
 <loc>https://layisi.shop/rentals/5/apartment-in-muyenga-bukasa/</loc>
 <lastmod>2026-12-23</lastmod>
 <changefreq>daily</changefreq>
