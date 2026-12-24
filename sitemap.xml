@@ -59,6 +59,13 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
 </url>
 <url>
+<loc>https://layisi.shop/product/101/40ft-feet-container/</loc>
+<lastmod>2026-12-24</lastmod>
+<changefreq>daily</changefreq>
+<priority>0.8</priority>
+<image:image><image:loc>https://lulijpkeslesdeyemada.supabase.co/storage/v1/object/public/item-photos/1798099237105_0_1001968468.jpg</image:loc></image:image>
+</url>
+<url>
 <loc>https://layisi.shop/product/100/mi-tech-32-inch-digital-tv-with-remote-clean-working/</loc>
 <lastmod>2026-12-24</lastmod>
 <changefreq>daily</changefreq>
