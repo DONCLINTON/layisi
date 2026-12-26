@@ -388,7 +388,7 @@ function jobCard(job){
         <div class="flex justify-between items-start gap-3">
             <div class="min-w-0">
                 <span class="inline-flex rounded-full ${isIntl?'bg-violet-100 text-violet-800':'bg-sky-100 text-sky-800'} px-2.5 py-1 text-[10px] font-black">${isIntl?'International':'Uganda'} · ${esc(job.job_type||'Job')}</span>
-                <h3 class="font-black text-lg mt-2 leading-tight"><a href="/jobs/${encodeURIComponent(job.id)}/${slug(job.title)}" class="hover:text-indigo-700" data-job="${id}">${esc(job.title)}</a></h3>
+                <h3 class="font-black text-lg mt-2 leading-tight"><a href="/jobs/${encodeURIComponent(job.id)}/${slug(job.title)}/" class="hover:text-indigo-700" data-job="${id}">${esc(job.title)}</a></h3>
                 <p class="text-xs text-slate-500 mt-1">${esc(job.company)} · ${esc(job.location)}</p>
             </div>
             <span class="text-right shrink-0 rounded-lg bg-emerald-50 text-emerald-800 px-2.5 py-1.5 text-xs font-black">${esc(job.salary||'Negotiable')}</span>
@@ -475,7 +475,7 @@ function openJob(job){
     $('jobModal').classList.remove('hidden');
     $('jobModal').classList.add('flex');
     document.body.classList.add('modal-open');
-    history.replaceState({},'',`/jobs/${encodeURIComponent(job.id)}/${slug(job.title)}`);
+    history.replaceState({},'',`/jobs/${encodeURIComponent(job.id)}/${slug(job.title)}/`);
 }
 
 function closeModal(id){
@@ -652,7 +652,7 @@ $('applyForm').addEventListener('submit',async e=>{
         const applicantPhone=formatApplicantPhone(phone);
         const applicationDate=formatApplicationDate();
 
-        const jobPath=`/jobs/${encodeURIComponent(selectedJob.id)}/${slug(selectedJob.title)}`;
+        const jobPath=`/jobs/${encodeURIComponent(selectedJob.id)}/${slug(selectedJob.title)}/`;
         const jobUrl=`https://layisi.shop${jobPath}`;
         const employerName=String(selectedJob.company||'the employer').trim();
         const jobTitle=String(selectedJob.title||'the advertised position').trim();
