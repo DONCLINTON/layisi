@@ -294,7 +294,7 @@ try {
       .replace('</head>', `${jsonLd(schema)}\n</head>`);
 
     await writePage('product', item.id, title, page);
-    addUrl(url, '0.8', photos[0] || '', rental.updated_at || rental.created_at);
+    addUrl(url, '0.8', photos[0] || '', item.updated_at || item.created_at);
     listingCount++;
   }
 
@@ -426,7 +426,7 @@ try {
       .replace('</head>', `${jsonLd(schema)}\n</head>`);
 
     await writePage('rentals', rental.id, title, page);
-    addUrl(url, '0.8', photos[0] || '');
+    addUrl(url, '0.8', photos[0] || '', rental.updated_at || rental.created_at);
     rentalCount++;
   }
 
