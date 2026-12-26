@@ -129,11 +129,13 @@ function addRedirect(from, to, status = '301') {
   redirects.set(from, { to, status });
 }
 
-function addUrl(url, priority = '0.7', image = '') {
+function addUrl(url, priority = '0.7', image = '', modifiedAt = null) {
   sitemap.set(`${SITE}${url}`, {
     priority,
     image,
-    lastmod: new Date().toISOString().slice(0, 10)
+    lastmod: modifiedAt && Number.isFinite(Date.parse(modifiedAt))
+      ? new Date(modifiedAt).toISOString().slice(0, 10)
+      : ''
   });
 
   if (url !== '/' && url.endsWith('/')) {
@@ -292,7 +294,7 @@ try {
       .replace('</head>', `${jsonLd(schema)}\n</head>`);
 
     await writePage('product', item.id, title, page);
-    addUrl(url, '0.8', photos[0] || '');
+    addUrl(url, '0.8', photos[0] || '', rental.updated_at || rental.created_at);
     listingCount++;
   }
 
@@ -367,7 +369,7 @@ try {
       .replace('</head>', `${jsonLd(schema)}\n</head>`);
 
     await writePage('jobs', job.id, title, page);
-    addUrl(url, '0.8');
+    addUrl(url, '0.8', '', job.updated_at || job.created_at);
     jobCount++;
   }
 
@@ -446,7 +448,7 @@ const xml = value => String(value).replace(/[&<>"']/g, char => ({
 const entries = [...sitemap.entries()].map(([loc, data]) => `
 <url>
 <loc>${xml(loc)}</loc>
-<lastmod>${data.lastmod}</lastmod>
+${data.lastmod ? `<lastmod>${data.lastmod}</lastmod>` : ''}
 <changefreq>daily</changefreq>
 <priority>${data.priority}</priority>
 ${data.image ? `<image:image><image:loc>${xml(data.image)}</image:loc></image:image>` : ''}
