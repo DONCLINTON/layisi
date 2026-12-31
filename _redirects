@@ -285,3 +285,4 @@
 /terms /terms.html 301
 /terms/ /terms.html 301
 /rentals/* /rental-detail 200
+/jobs/* /jobs/ 200
