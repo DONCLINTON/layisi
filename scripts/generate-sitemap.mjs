@@ -478,6 +478,7 @@ const redirectLines = [...redirects.entries()].map(([from, rule]) =>
   `${from} ${rule.to} ${rule.status}`
 );
 redirectLines.push('/jobs/* /jobs/ 200');
+redirectLines.push('/jobs/* /jobs/ 200');
 redirectLines.push('/rentals/* /rental-detail 200');
 await fs.writeFile(path.join(ROOT, '_redirects'), redirectLines.join('\n') + '\n', 'utf8');
 
